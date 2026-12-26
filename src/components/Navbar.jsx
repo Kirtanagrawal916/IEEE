@@ -404,20 +404,31 @@ export default function Navbar({
             {/* Light / Dark Mode Switch */}
             <button
               type="button"
-              onClick={onToggleTheme}
+              onClick={(e) => onToggleTheme?.(e)}
               title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
               aria-label={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} Mode`}
-              className={`p-2.5 rounded-xl border transition-all hover:scale-105 cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-400 ${
+              className={`p-2.5 rounded-xl border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 active:scale-95 cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-400 ${
                 theme === 'dark'
-                  ? 'bg-slate-900/80 border-purple-500/30 text-amber-400'
-                  : 'bg-purple-50 border-purple-300 text-purple-700'
+                  ? 'bg-slate-900/80 border-purple-500/30 text-amber-400 hover:bg-slate-800/90'
+                  : 'bg-purple-50 border-purple-300 text-purple-700 hover:bg-purple-100/80'
               }`}
             >
-              {theme === 'dark' ? (
-                <Sun className="w-4 h-4 text-amber-400" />
-              ) : (
-                <Moon className="w-4 h-4 text-purple-600" />
-              )}
+              <span className="relative flex items-center justify-center w-4 h-4">
+                <Sun
+                  className={`theme-toggle-icon w-4 h-4 text-amber-400 absolute ${
+                    theme === 'dark'
+                      ? 'opacity-100 rotate-0 scale-100'
+                      : 'opacity-0 -rotate-90 scale-50 pointer-events-none'
+                  }`}
+                />
+                <Moon
+                  className={`theme-toggle-icon w-4 h-4 text-purple-600 absolute ${
+                    theme === 'dark'
+                      ? 'opacity-0 rotate-90 scale-50 pointer-events-none'
+                      : 'opacity-100 rotate-0 scale-100'
+                  }`}
+                />
+              </span>
             </button>
 
             {/* Notification Center */}

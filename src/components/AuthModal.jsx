@@ -43,8 +43,8 @@ export default function AuthModal({ isOpen, initialMode = 'login', onClose, onLo
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in text-slate-900 dark:text-white">
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-purple-500/30 rounded-3xl max-w-md w-full p-6 sm:p-8 text-slate-900 dark:text-white shadow-2xl relative">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm modal-backdrop-animate text-slate-900 dark:text-white">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-purple-500/30 rounded-3xl max-w-md w-full p-6 sm:p-8 text-slate-900 dark:text-white shadow-2xl relative modal-content-animate">
         
         {/* Close Button */}
         <button 
@@ -71,25 +71,28 @@ export default function AuthModal({ isOpen, initialMode = 'login', onClose, onLo
         </div>
 
         {/* Auth Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {isSignUp && (
-            <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
-              <div className="relative">
-                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  type="text"
-                  required
-                  placeholder="Enter your full name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-purple-500"
-                />
+        <form onSubmit={handleSubmit} className="flex flex-col">
+          <div className={`toggle-collapse ${isSignUp ? 'is-open' : ''}`} aria-hidden={!isSignUp}>
+            <div className="toggle-collapse-inner">
+              <div className="pb-4">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
+                <div className="relative">
+                  <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    required={isSignUp}
+                    tabIndex={isSignUp ? 0 : -1}
+                    placeholder="Enter your full name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    className="w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-purple-500 transition-colors"
+                  />
+                </div>
               </div>
             </div>
-          )}
+          </div>
 
-          <div>
+          <div className="mb-4">
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
             <div className="relative">
               <Mail className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -99,12 +102,12 @@ export default function AuthModal({ isOpen, initialMode = 'login', onClose, onLo
                 placeholder="you@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-purple-500"
+                className="w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-purple-500 transition-colors"
               />
             </div>
           </div>
 
-          <div>
+          <div className="mb-4">
             <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Password</label>
             <div className="relative">
               <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -114,25 +117,28 @@ export default function AuthModal({ isOpen, initialMode = 'login', onClose, onLo
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-purple-500"
+                className="w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-purple-500 transition-colors"
               />
             </div>
           </div>
 
-          {isSignUp && (
-            <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Target Skill Track</label>
-              <select
-                value={skillInterest}
-                onChange={(e) => setSkillInterest(e.target.value)}
-                className="w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-purple-500"
-              >
-                <option value="Digital Marketing">Digital Marketing & Social Media</option>
-                <option value="Graphic Design">Graphic Design & Canva</option>
-                <option value="E-Commerce">E-Commerce & Shopify Management</option>
-              </select>
+          <div className={`toggle-collapse ${isSignUp ? 'is-open' : ''}`} aria-hidden={!isSignUp}>
+            <div className="toggle-collapse-inner">
+              <div className="pb-4">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Target Skill Track</label>
+                <select
+                  tabIndex={isSignUp ? 0 : -1}
+                  value={skillInterest}
+                  onChange={(e) => setSkillInterest(e.target.value)}
+                  className="w-full bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white text-xs px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-purple-500 transition-colors"
+                >
+                  <option value="Digital Marketing">Digital Marketing & Social Media</option>
+                  <option value="Graphic Design">Graphic Design & Canva</option>
+                  <option value="E-Commerce">E-Commerce & Shopify Management</option>
+                </select>
+              </div>
             </div>
-          )}
+          </div>
 
           <button
             type="submit"
