@@ -29,16 +29,16 @@ export default function ThemeToggle({
   const handleToggle = (e) => {
     e?.stopPropagation?.();
     if (propToggleTheme) {
-      propToggleTheme();
+      propToggleTheme(e);
     } else if (context?.toggleTheme) {
-      context.toggleTheme();
+      context.toggleTheme(e);
     }
   };
 
   const handleKeyDown = (e) => {
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
-      handleToggle();
+      handleToggle(e);
     }
   };
 
@@ -86,16 +86,23 @@ export default function ThemeToggle({
         } ${className}`}
       >
         <div className="flex items-center gap-2">
-          <div className={`w-6 h-6 rounded-lg flex items-center justify-center transition-colors ${
+          <div className={`w-6 h-6 rounded-lg flex items-center justify-center transition-colors duration-300 ${
             isDark 
               ? 'bg-purple-950/80 text-purple-300 border border-purple-500/40' 
               : 'bg-purple-100 text-purple-600 border border-purple-300/80'
           }`}>
-            {isDark ? (
-              <Moon className="w-3 h-3 fill-purple-300/30 stroke-[2.2]" />
-            ) : (
-              <Sun className="w-3 h-3 text-amber-500 stroke-[2.2]" />
-            )}
+            <span className="relative flex items-center justify-center w-3 h-3">
+              <Moon
+                className={`theme-toggle-icon w-3 h-3 fill-purple-300/30 stroke-[2.2] absolute ${
+                  isDark ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 rotate-90 scale-50'
+                }`}
+              />
+              <Sun
+                className={`theme-toggle-icon w-3 h-3 text-amber-500 stroke-[2.2] absolute ${
+                  isDark ? 'opacity-0 -rotate-90 scale-50' : 'opacity-100 rotate-0 scale-100'
+                }`}
+              />
+            </span>
           </div>
           <div>
             <p className="font-bold text-slate-900 dark:text-white leading-tight text-[11px]">Dark Mode</p>
@@ -110,14 +117,14 @@ export default function ThemeToggle({
           role="switch"
           aria-checked={isDark}
           aria-label="Toggle dark mode"
-          className={`relative inline-flex items-center rounded-full transition-all duration-300 ease-in-out cursor-pointer shadow-inner w-[38px] h-[22px] p-[2px] ${
+          className={`relative inline-flex items-center rounded-full transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] cursor-pointer shadow-inner w-[38px] h-[22px] p-[2px] ${
             isDark
               ? 'bg-gradient-to-r from-purple-600 to-pink-600 shadow-[0_0_8px_rgba(168,85,247,0.35)]'
               : 'bg-slate-300 dark:bg-slate-700'
           }`}
         >
           <span
-            className={`w-[18px] h-[18px] rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.25)] transform transition-transform duration-300 ease-in-out ${
+            className={`theme-toggle-knob w-[18px] h-[18px] rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.25)] transform ${
               isDark ? 'translate-x-[16px]' : 'translate-x-0'
             }`}
           />
@@ -138,18 +145,25 @@ export default function ThemeToggle({
           className="cursor-pointer text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-purple-300 transition-colors"
           title={isDark ? "Dark Mode: Active" : "Light Mode: Active"}
         >
-          {isDark ? (
-            <Moon className={`${sizeConfig.icon} text-purple-400 fill-purple-400/20`} />
-          ) : (
-            <Sun className={`${sizeConfig.icon} text-amber-500 fill-amber-500/20`} />
-          )}
+          <span className={`relative flex items-center justify-center ${sizeConfig.icon}`}>
+            <Moon
+              className={`theme-toggle-icon ${sizeConfig.icon} text-purple-400 fill-purple-400/20 absolute ${
+                isDark ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 rotate-90 scale-50'
+              }`}
+            />
+            <Sun
+              className={`theme-toggle-icon ${sizeConfig.icon} text-amber-500 fill-amber-500/20 absolute ${
+                isDark ? 'opacity-0 -rotate-90 scale-50' : 'opacity-100 rotate-0 scale-100'
+              }`}
+            />
+          </span>
         </span>
       )}
 
       {showLabel && (
         <span 
           onClick={handleToggle}
-          className="text-[11px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+          className="text-[11px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer transition-colors"
         >
           {isDark ? 'Dark' : 'Light'}
         </span>
@@ -164,7 +178,7 @@ export default function ThemeToggle({
         title={`Toggle Dark Mode (currently ${isDark ? 'On' : 'Off'})`}
         onClick={handleToggle}
         onKeyDown={handleKeyDown}
-        className={`relative inline-flex items-center shrink-0 cursor-pointer rounded-full transition-all duration-300 ease-in-out focus:outline-none focus:ring-1.5 focus:ring-purple-400/60 focus:ring-offset-1 dark:focus:ring-offset-slate-900 shadow-inner hover:opacity-95 ${sizeConfig.track} ${
+        className={`relative inline-flex items-center shrink-0 cursor-pointer rounded-full transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus:outline-none focus:ring-1.5 focus:ring-purple-400/60 focus:ring-offset-1 dark:focus:ring-offset-slate-900 shadow-inner hover:opacity-95 active:scale-95 ${sizeConfig.track} ${
           isDark
             ? 'bg-gradient-to-r from-purple-600 to-pink-600 shadow-[0_0_8px_rgba(168,85,247,0.35)]' // Matches HerEarn Brand UI
             : 'bg-slate-300 dark:bg-slate-700' // Clean neutral off state
@@ -172,7 +186,7 @@ export default function ThemeToggle({
       >
         {/* Pure White Circular Knob with Drop Shadow */}
         <span
-          className={`pointer-events-none inline-block rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.22)] transform transition-transform duration-300 ease-in-out ${sizeConfig.knob} ${
+          className={`theme-toggle-knob pointer-events-none inline-block rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.22)] transform ${sizeConfig.knob} ${
             isDark ? sizeConfig.translate : 'translate-x-0'
           }`}
         />
